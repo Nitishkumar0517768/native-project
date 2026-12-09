@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "341738261840",
+    "project_id": "native-project-05",
+    "storage_bucket": "native-project-05.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:341738261840:android:fda892be06a2e6bc23f055",
+        "android_client_info": {
+          "package_name": "com.nitish.nativeproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCG0bD0VcFyIz4Tbpdm9iJdxYtFpsUNWFg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

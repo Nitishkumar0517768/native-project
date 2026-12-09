@@ -16,5 +16,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "src/app/auth/signup.jsx"  ]
+, "src/app/(auth)/signup.jsx"  ]
 }

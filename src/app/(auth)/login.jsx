@@ -11,25 +11,35 @@ export default function Login(){
     const handleLogin = async() => {
         if(!email || !password){
             Alert.alert("Error", "Please enter all fields");
+            return;
         }
 
-        const items = await AsyncStorage.getItem("user");
+        try {
+            const items = await AsyncStorage.getItem("user");
 
-        const user = JSON.parse(items);
+            if (!items) {
+                Alert.alert("Error", "No account found. Please sign up first.");
+                return;
+            }
 
-        if(user.email.trim().toLocaleUpperCase() === email.trim().toLocaleUpperCase()  && password === user.password){
-            await AsyncStorage.setItem("isLoggedIn", "true");
-            
-            Alert.alert("Success", "Login Successfully");
+            const user = JSON.parse(items);
 
-            router.replace('/protected/home')
-        } else {
-        Alert.alert("Error", "Invalid email or password");
-      }
+            if(user?.email?.trim().toLocaleUpperCase() === email.trim().toLocaleUpperCase() && password === user?.password){
+                await AsyncStorage.setItem("isLoggedIn", "true");
+                
+                Alert.alert("Success", "Login Successfully");
+
+                router.replace('/(tabs)');
+            } else {
+                Alert.alert("Error", "Invalid email or password");
+            }
+        } catch (_error) {
+            Alert.alert("Error", "Something went wrong while logging in");
+        }
     }
 
     const handleSignup = () => {
-        router.push("/auth/signup");
+        router.push("/signup");
     }
 
     return(

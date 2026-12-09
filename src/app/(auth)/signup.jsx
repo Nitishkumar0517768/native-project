@@ -15,20 +15,21 @@ export default function Signup(){
           return  Alert.alert("Error", "Please enter all fields ")
         }
 
-        if(name.trim().length == 0){
+        if(name.trim().length === 0){
           return Alert.alert("Error", "Please Enter Name");
         }
 
-        if(email.trim().length == 0){
+        if(email.trim().length === 0){
           return Alert.alert("Error", "Please Enter Email");
         }
 
         if(password.length < 6){
-          return  Alert.alert("Error", "Password length must be greater than 6");
+          return  Alert.alert("Error", "Password length must be at least 6 characters");
         }
 
         if(password !== confirm){
             Alert.alert("Error", "Password does not match");
+            return;
         }
 
         try {
@@ -62,9 +63,9 @@ export default function Signup(){
       );
 
       // Navigate to login
-      router.replace("/auth/login");
+      router.replace("/login");
 
-    } catch (error) {
+    } catch (_error) {
       Alert.alert("Error", "Something went wrong");
     }
     }

@@ -6,7 +6,6 @@ import {
   Button,
   StyleSheet,
   ActivityIndicator,
-  Alert
 } from "react-native";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -22,37 +21,42 @@ export default function Home() {
   const [biometric, setBiometric] = useState(false);
 
   useEffect(() => {
-    checkUser();
+    let active = true;
+
+    const loadUser = async () => {
+      try {
+        const status = await AsyncStorage.getItem("isLoggedIn");
+        const storedUser = await AsyncStorage.getItem("user");
+
+        if (!active) return;
+
+        if (status === "true" && storedUser) {
+          setUser(JSON.parse(storedUser));
+          setAuthorized(true);
+        } else {
+          setAuthorized(false);
+        }
+      } catch (_error) {
+        if (active) {
+          setAuthorized(false);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadUser();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const checkUser = async () => {
-
-    try {
-
-      const status = await AsyncStorage.getItem("isLoggedIn");
-      const storedUser = await AsyncStorage.getItem("user");
-
-      if (status === "true" && storedUser) {
-
-        setUser(JSON.parse(storedUser));
-        setAuthorized(true);
-
-      } else {
-        setAuthorized(false);
-      }
-
-    } catch (error) {
-      setAuthorized(false);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleLogout = async () => {
-
     await AsyncStorage.removeItem("isLoggedIn");
-
-    router.replace("/auth/login");
+    router.replace("/login");
   };
 
   if (loading) {
@@ -65,22 +69,14 @@ export default function Home() {
 
   // Prevent unauthorized access
   if (!authorized) {
-    return <Redirect href="/auth/login" />;
+    return <Redirect href="/login" />;
   }
 
   const handleData = async () => {
-    // const enrolled = await LocalAuthentication.isEnrolledAsync();
-
-    // if (!enrolled){
-    //     setMessage("No biometric credential enrolled");
-
-    //     Alert.alert("Not Enrolled", "Please enroll fingerprint")
-    // }
-
     const result = await LocalAuthentication.authenticateAsync();
 
-    if(result){
-        setBiometric(true);
+    if (result.success) {
+      setBiometric(true);
     }
   }
 
@@ -115,6 +111,10 @@ export default function Home() {
         </View>
         
       }
+      
+      <View style={{height:30}} />
+
+      <Button title="Open scanner" onPress={() => router.push('/scanner')} />
 
     </View>
   );
